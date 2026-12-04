@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: mirror-2k27-registration
+    runtime: node
+    region: singapore
+    plan: 0.5c-512mb
+    numInstances: 1
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/stats
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: DATA_DIR
+        value: /var/data
+      - key: REMOTE_ADMIN_ENABLED
+        value: "true"
+      - key: ADMIN_USERNAME
+        value: "1234"
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: mirror-registration-data
+      mountPath: /var/data
+      sizeGB: 1

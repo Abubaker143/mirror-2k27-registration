@@ -1,0 +1,13 @@
+{
+  "name": "mirror-2k27-registration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Registration portal and admin dashboard for MIRROR 2K27",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0 <27"
+  }
+}
