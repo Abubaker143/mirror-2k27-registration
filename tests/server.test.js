@@ -43,6 +43,21 @@ test("admin access recognizes loopback addresses only", () => {
   assert.equal(isLoopback("192.168.1.25"), false);
 });
 
+test("registration and admin pages link to each other", async () => {
+  await withServer(async (baseUrl) => {
+    const registrationPage = await fetch(baseUrl + "/");
+    const registrationHtml = await registrationPage.text();
+    assert.equal(registrationPage.status, 200);
+    assert.match(registrationHtml, /<a class="admin-link" href="\/admin">Admin Login<\/a>/);
+
+    const adminPage = await fetch(baseUrl + "/admin");
+    const adminHtml = await adminPage.text();
+    assert.equal(adminPage.status, 200);
+    assert.match(adminHtml, /<a class="secondary-button" href="\/">Registration<\/a>/);
+    assert.match(adminHtml, /<h2 id="auth-title">Admin login<\/h2>/);
+  });
+});
+
 test("deduplicates students across events and protects the aggregate dashboard", async () => {
   await withServer(async (baseUrl) => {
     const emptyStatsResponse = await fetch(baseUrl + "/api/stats");

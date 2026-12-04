@@ -7,7 +7,7 @@ Node.js and SQLite registration portal for the MIRROR 2K27 intercollegiate IT fe
 1. Install Node.js 22.13 or newer.
 2. From PowerShell in this folder, run `npm.cmd start` (or `npm start` in Command Prompt).
 3. Open `http://localhost:3000` for registration.
-4. Open `http://localhost:3000/admin` to create the first admin account and view the dashboard.
+4. Click **Admin Login** on the registration page, or open `http://localhost:3000/admin`, to create the first admin account and view the dashboard. Use **Registration** in the admin header to return to the form.
 
 Create the first admin account from the server computer over `localhost`. The username starts as `1234`; enter a four-digit PIN such as `1234` during setup. The PIN is not hardcoded and is stored as a salted scrypt hash. Registration data is stored in `data/mirror-registration.sqlite`.
 

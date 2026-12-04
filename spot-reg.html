@@ -78,6 +78,9 @@
     .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 15px 2px; color: #e8dfed; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; animation: rise-in .55s var(--motion-ease) .08s both; }
     .live-tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(131, 240, 189, .24); border-radius: 999px; background: rgba(33, 99, 72, .12); color: #b7f9d8; letter-spacing: .08em; white-space: nowrap; }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.8s ease-in-out infinite; }
+    .admin-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; border: 1px solid rgba(255, 192, 68, .32); border-radius: 9px; background: rgba(168, 115, 255, .1); color: #ffe0a2; font-size: .68rem; letter-spacing: .06em; text-decoration: none; white-space: nowrap; transition: transform .24s var(--motion-ease), border-color .24s var(--motion-ease), background .24s var(--motion-ease), box-shadow .24s var(--motion-ease); }
+    .admin-link:hover { transform: translateY(-2px); border-color: rgba(255, 192, 68, .58); background: rgba(168, 115, 255, .18); box-shadow: 0 8px 20px rgba(0, 0, 0, .18), 0 0 16px rgba(255, 192, 68, .08); }
+    .admin-link:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
 
     .hero {
       display: grid;
@@ -286,7 +289,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .poster-frame:hover, .live-stat:hover, .event-choice:hover, .event-team-card:hover, .team-card:hover, .member-row:hover, .food-button:hover, .payment-label:hover, .fee-summary:hover, .small-button:hover, .submit-button:hover:not(:disabled), .receipt-download-button:hover:not(:disabled), .spot-id-list li:hover { transform: none; }
+      .poster-frame:hover, .live-stat:hover, .event-choice:hover, .event-team-card:hover, .team-card:hover, .member-row:hover, .food-button:hover, .payment-label:hover, .fee-summary:hover, .small-button:hover, .submit-button:hover:not(:disabled), .receipt-download-button:hover:not(:disabled), .spot-id-list li:hover, .admin-link:hover { transform: none; }
     }
   </style>
 </head>
@@ -306,6 +309,7 @@
     <div class="topline">
       <span>17th Intercollegiate IT Fete</span>
       <span class="live-tag"><span class="live-dot" aria-hidden="true"></span> On-spot registration</span>
+      <a class="admin-link" href="/admin">Admin Login</a>
     </div>
 
     <section class="hero" aria-labelledby="hero-title">
