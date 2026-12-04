@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090713">
+  <meta name="description" content="Register teams for MIRROR 2K27, the 17th Intercollegiate IT Fete.">
+  <title>MIRROR 2K27 | On-Spot Registration</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fff8e9;
+      --muted: #b7adbf;
+      --panel: rgba(21, 17, 37, .9);
+      --line: rgba(190, 166, 255, .18);
+      --purple: #a873ff;
+      --pink: #f05bdb;
+      --gold: #ffc044;
+      --green: #83f0bd;
+      --danger: #ff929c;
+      --motion-ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 5%, rgba(116, 52, 181, .2), transparent 38rem),
+        radial-gradient(ellipse at 90% 48%, rgba(27, 96, 142, .14), transparent 36rem),
+        #090713;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: -25%;
+      background:
+        radial-gradient(ellipse at 28% 22%, rgba(147, 67, 221, .09), transparent 34%),
+        radial-gradient(ellipse at 78% 68%, rgba(38, 135, 174, .075), transparent 36%);
+      content: "";
+      pointer-events: none;
+      animation: ambient-drift 26s ease-in-out infinite alternate;
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .page-shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 52px; }
+
+    .college-bar {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 18px;
+      border: 1px solid rgba(255, 190, 69, .26);
+      border-radius: 16px;
+      background: linear-gradient(105deg, rgba(28, 12, 39, .92), rgba(11, 8, 17, .9));
+      box-shadow: 0 12px 45px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(16px) saturate(135%);
+      animation: rise-in .55s var(--motion-ease) both;
+      transition: border-color .3s var(--motion-ease), box-shadow .3s var(--motion-ease);
+    }
+    .college-bar:hover { border-color: rgba(255, 190, 69, .42); box-shadow: 0 16px 48px rgba(0, 0, 0, .34), 0 0 24px rgba(255, 192, 68, .06); }
+
+    .college-seal { width: 64px; height: 64px; object-fit: cover; border: 2px solid var(--gold); border-radius: 50%; }
+    .college-name { margin: 0; color: #ffe0a2; font-family: "Arial Black", "Segoe UI", sans-serif; font-size: clamp(.95rem, 2.2vw, 1.3rem); font-weight: 900; letter-spacing: .04em; line-height: 1.2; text-transform: uppercase; }
+    .college-location { margin: 3px 0 5px; color: #d3c7d8; font-size: .77rem; }
+    .department { margin: 0; color: #fff8e9; font-size: .74rem; font-weight: 750; letter-spacing: .055em; text-transform: uppercase; }
+    .association { margin: 1px 0 0; color: #e471ff; font-size: .72rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .brand-mark { padding-left: 16px; border-left: 1px solid rgba(255, 192, 68, .26); color: var(--gold); font-family: "Arial Black", "Segoe UI", sans-serif; font-size: 1.05rem; font-weight: 950; letter-spacing: .08em; line-height: 1.1; text-align: center; }
+
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 15px 2px; color: #e8dfed; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; animation: rise-in .55s var(--motion-ease) .08s both; }
+    .live-tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(131, 240, 189, .24); border-radius: 999px; background: rgba(33, 99, 72, .12); color: #b7f9d8; letter-spacing: .08em; white-space: nowrap; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.8s ease-in-out infinite; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, .76fr);
+      align-items: center;
+      gap: clamp(20px, 4vw, 42px);
+      overflow: hidden;
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid rgba(255, 182, 63, .3);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 5% 100%, rgba(167, 30, 236, .16), transparent 25rem),
+        linear-gradient(120deg, rgba(18, 9, 29, .98), rgba(13, 7, 18, .92));
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .36);
+      backdrop-filter: blur(14px) saturate(125%);
+      animation: rise-in .65s var(--motion-ease) .13s both;
+      transition: border-color .3s var(--motion-ease), box-shadow .3s var(--motion-ease);
+    }
+    .hero:hover { border-color: rgba(255, 182, 63, .4); box-shadow: 0 24px 76px rgba(0, 0, 0, .4); }
+    .hero-copy { animation: rise-in .65s var(--motion-ease) .2s both; }
+    .eyebrow { margin: 0 0 9px; color: var(--gold); font-size: .7rem; font-weight: 850; letter-spacing: .19em; text-transform: uppercase; }
+    .hero-title { margin: 0; font-family: "Arial Black", Impact, "Segoe UI", sans-serif; font-size: clamp(2.5rem, 6vw, 4.7rem); font-weight: 950; letter-spacing: -.055em; line-height: .96; text-transform: uppercase; }
+    .hero-title span { display: block; color: transparent; background: linear-gradient(100deg, #ffe19a, #ffad45 38%, #f071ff 72%, #c37dff); background-clip: text; -webkit-background-clip: text; }
+    .hero-description { max-width: 430px; margin: 15px 0; color: #d2c4d6; font-size: .92rem; }
+    .event-meta { display: grid; gap: 8px; margin-top: 17px; }
+    .meta-chip { display: flex; align-items: center; gap: 9px; width: fit-content; padding: 7px 10px; border: 1px solid rgba(255, 192, 68, .2); border-radius: 9px; background: rgba(255, 186, 61, .055); color: #ffe6b7; font-size: .76rem; font-weight: 700; }
+    .meta-icon { color: var(--gold); }
+    .poster-frame { padding: 7px; border: 1px solid rgba(255, 192, 68, .4); border-radius: 14px; background: linear-gradient(135deg, rgba(255, 191, 69, .1), rgba(194, 43, 255, .12)); box-shadow: 0 12px 40px rgba(0, 0, 0, .36); transition: transform .35s var(--motion-ease), box-shadow .35s var(--motion-ease), border-color .35s var(--motion-ease); }
+    .poster-frame:hover { transform: translateY(-4px) scale(1.01); border-color: rgba(255, 192, 68, .62); box-shadow: 0 18px 48px rgba(0, 0, 0, .42), 0 0 24px rgba(194, 43, 255, .12); }
+    .poster-image { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+    .registration-card { margin-top: 22px; padding: clamp(19px, 4vw, 34px); border: 1px solid var(--line); border-radius: 18px; background: rgba(21, 17, 37, .72); box-shadow: 0 22px 70px rgba(0, 0, 0, .27); backdrop-filter: blur(18px) saturate(135%); animation: rise-in .65s var(--motion-ease) .25s both; transition: border-color .3s var(--motion-ease), box-shadow .3s var(--motion-ease); }
+    .registration-card:hover { border-color: rgba(190, 166, 255, .26); box-shadow: 0 25px 76px rgba(0, 0, 0, .32), 0 0 28px rgba(168, 115, 255, .045); }
+    .live-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+    .live-stat { min-width: 0; padding: 14px 16px; border: 1px solid rgba(255, 192, 68, .2); border-radius: 12px; background: linear-gradient(130deg, rgba(168, 115, 255, .1), rgba(255, 192, 68, .035)); backdrop-filter: blur(12px); animation: rise-in .55s var(--motion-ease) both; transition: transform .28s var(--motion-ease), border-color .28s var(--motion-ease), box-shadow .28s var(--motion-ease), background .28s var(--motion-ease); }
+    .live-stat:nth-child(1) { animation-delay: .28s; }
+    .live-stat:nth-child(2) { animation-delay: .37s; }
+    .live-stat:nth-child(3) { animation-delay: .46s; }
+    .live-stat:hover { transform: translateY(-3px); border-color: rgba(255, 192, 68, .42); background: linear-gradient(130deg, rgba(168, 115, 255, .15), rgba(255, 192, 68, .07)); box-shadow: 0 12px 28px rgba(0, 0, 0, .2), 0 0 18px rgba(255, 192, 68, .06); }
+    .live-stat-label { display: block; color: var(--muted); font-size: .73rem; font-weight: 700; }
+    .live-stat-value { display: block; margin-top: 2px; color: #ffe0a2; font-family: "Arial Black", "Segoe UI", sans-serif; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; }
+    .stats-status { margin: 7px 2px 0; color: var(--muted); font-size: .68rem; text-align: right; }
+    .section-heading { display: flex; align-items: center; gap: 11px; margin: 0 0 16px; font-size: 1.02rem; font-weight: 800; }
+    .step { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(168, 115, 255, .4); border-radius: 8px; background: rgba(168, 115, 255, .1); color: #d2b8ff; font-size: .75rem; }
+    .field { min-width: 0; }
+    label, .field-label { display: block; margin-bottom: 7px; color: #e6e1f1; font-size: .8rem; font-weight: 680; }
+    .required { color: #ff9aeb; }
+    input[type="text"], input[type="tel"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid rgba(190, 166, 255, .2);
+      border-radius: 9px;
+      outline: none;
+      background: rgba(9, 7, 19, .78);
+      color: var(--ink);
+      transition: border-color .24s var(--motion-ease), box-shadow .24s var(--motion-ease), background-color .24s var(--motion-ease);
+    }
+    input::placeholder { color: #777188; }
+    select option { color: var(--ink); background: #171126; }
+    input:focus, select:focus, button:focus-visible { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(168, 115, 255, .15); }
+    .divider { height: 1px; margin: 25px 0; border: 0; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+    .hint { margin: -6px 0 15px 39px; color: var(--muted); font-size: .8rem; }
+
+    .event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .event-choice { min-height: 79px; padding: 12px; border: 1px solid rgba(190, 166, 255, .17); border-radius: 11px; background: rgba(255, 255, 255, .04); backdrop-filter: blur(10px); text-align: left; cursor: pointer; animation: rise-in .45s var(--motion-ease) both; transition: transform .25s var(--motion-ease), border-color .25s var(--motion-ease), background .25s var(--motion-ease), box-shadow .25s var(--motion-ease); }
+    .event-choice:nth-child(1) { animation-delay: .12s; }
+    .event-choice:nth-child(2) { animation-delay: .17s; }
+    .event-choice:nth-child(3) { animation-delay: .22s; }
+    .event-choice:nth-child(4) { animation-delay: .27s; }
+    .event-choice:nth-child(5) { animation-delay: .32s; }
+    .event-choice:nth-child(6) { animation-delay: .37s; }
+    .event-choice:hover { transform: translateY(-3px); border-color: rgba(168, 115, 255, .5); box-shadow: 0 10px 24px rgba(0, 0, 0, .2), 0 0 16px rgba(168, 115, 255, .08); }
+    .event-choice[aria-pressed="true"] { border-color: var(--pink); background: linear-gradient(135deg, rgba(168, 115, 255, .14), rgba(240, 91, 219, .06)); }
+    .event-name { display: block; font-size: .86rem; font-weight: 800; }
+    .event-alias { display: block; margin-top: 3px; color: var(--muted); font-size: .7rem; }
+    .event-choice[aria-pressed="true"] .event-alias { color: #e8c5ff; }
+    .selection-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 16px; }
+    .selection-hint { margin: 0; color: var(--muted); font-size: .75rem; }
+    .selection-count { padding: 5px 9px; border: 1px solid rgba(255, 192, 68, .22); border-radius: 999px; color: #ffdfa0; font-size: .71rem; font-weight: 800; white-space: nowrap; }
+    .event-teams { display: grid; gap: 14px; }
+    .event-team-card { padding: 16px; border: 1px solid rgba(207, 103, 255, .2); border-radius: 13px; background: linear-gradient(120deg, rgba(160, 46, 214, .09), rgba(255, 186, 61, .035)); backdrop-filter: blur(14px); animation: rise-in .45s var(--motion-ease) both; transition: transform .28s var(--motion-ease), border-color .28s var(--motion-ease), box-shadow .28s var(--motion-ease); }
+    .event-team-card:hover { transform: translateY(-2px); border-color: rgba(207, 103, 255, .34); box-shadow: 0 12px 30px rgba(0, 0, 0, .17); }
+    .event-team-heading, .team-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .event-team-title, .team-title { margin: 0; color: #ffe3a7; font-size: .95rem; font-weight: 820; }
+    .event-team-limit, .team-limit { display: block; margin-top: 3px; color: var(--muted); font-size: .7rem; }
+    .team-count-field { width: min(100%, 210px); }
+    .team-count-field label, .member-count-field label { font-size: .73rem; }
+    .team-list { display: grid; gap: 10px; margin-top: 14px; }
+    .team-card { padding: 13px; border: 1px solid rgba(190, 166, 255, .13); border-radius: 11px; background: rgba(8, 5, 15, .25); backdrop-filter: blur(10px); animation: rise-in .38s var(--motion-ease) both; transition: transform .25s var(--motion-ease), border-color .25s var(--motion-ease), background .25s var(--motion-ease), box-shadow .25s var(--motion-ease); }
+    .team-card:hover { transform: translateY(-1px); border-color: rgba(190, 166, 255, .23); background: rgba(8, 5, 15, .34); box-shadow: 0 8px 20px rgba(0, 0, 0, .14); }
+    .team-heading { margin-bottom: 10px; }
+    .member-count-field { width: min(100%, 180px); }
+    .member-list { display: grid; gap: 8px; }
+    .member-row { display: grid; grid-template-columns: 27px minmax(0, 1fr); align-items: start; gap: 10px; padding: 11px; border: 1px solid rgba(190, 166, 255, .12); border-radius: 10px; background: rgba(255, 255, 255, .018); animation: rise-in .34s var(--motion-ease) both; transition: transform .24s var(--motion-ease), border-color .24s var(--motion-ease), background .24s var(--motion-ease); }
+    .member-row:hover { transform: translateX(2px); border-color: rgba(190, 166, 255, .22); background: rgba(255, 255, 255, .03); }
+    .member-number { display: grid; width: 26px; height: 26px; place-items: center; margin-top: 4px; border-radius: 8px; background: rgba(168, 115, 255, .12); color: #d3b9ff; font-size: .7rem; font-weight: 850; }
+    .member-content { min-width: 0; }
+    .student-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .student-fields .field label { font-size: .72rem; }
+    .student-food { margin-top: 10px; }
+    .food-label { margin-bottom: 6px; color: #e6e1f1; font-size: .75rem; font-weight: 700; }
+    .food-buttons { display: flex; gap: 8px; }
+    .food-button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 104px; min-height: 38px; margin: 0; padding: 6px 12px; border: 1px solid rgba(190, 166, 255, .18); border-radius: 9px; background: rgba(255, 255, 255, .035); color: #d6cee0; font-size: .75rem; font-weight: 750; cursor: pointer; transition: transform .24s var(--motion-ease), border-color .24s var(--motion-ease), background .24s var(--motion-ease), color .24s var(--motion-ease); }
+    .food-button:hover { transform: translateY(-2px); border-color: rgba(255, 192, 68, .42); }
+    .food-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .food-button:has(input:checked) { border-color: var(--gold); background: rgba(255, 192, 68, .09); color: #ffe0a2; }
+    .food-button:focus-within { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .participant-select { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+    .participant-summary { padding: 10px 12px; border: 1px solid rgba(190, 166, 255, .14); border-radius: 9px; background: rgba(9, 7, 19, .55); color: #e9e2f1; font-size: .76rem; }
+    .participant-summary span { display: block; color: var(--muted); font-size: .7rem; }
+    .small-button { min-height: 40px; padding: 0 12px; border: 1px solid rgba(190, 166, 255, .25); border-radius: 9px; background: rgba(168, 115, 255, .1); color: #e5d7ff; font-size: .73rem; font-weight: 750; cursor: pointer; transition: transform .24s var(--motion-ease), border-color .24s var(--motion-ease), background .24s var(--motion-ease), box-shadow .24s var(--motion-ease); }
+    .small-button:hover { transform: translateY(-2px); border-color: var(--purple); background: rgba(168, 115, 255, .18); box-shadow: 0 7px 18px rgba(168, 115, 255, .12); }
+    .save-student-button { margin-top: 10px; }
+
+    .payment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .payment-option { position: relative; }
+    .payment-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .payment-label { display: flex; align-items: center; gap: 12px; min-height: 65px; margin: 0; padding: 11px 14px; border: 1px solid rgba(190, 166, 255, .17); border-radius: 11px; background: rgba(255, 255, 255, .04); backdrop-filter: blur(10px); cursor: pointer; transition: transform .25s var(--motion-ease), border-color .25s var(--motion-ease), background .25s var(--motion-ease), box-shadow .25s var(--motion-ease); }
+    .payment-label:hover { transform: translateY(-2px); border-color: rgba(168, 115, 255, .42); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+    .payment-option input:checked + .payment-label { border-color: var(--purple); background: rgba(168, 115, 255, .1); }
+    .payment-option input:focus-visible + .payment-label { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .payment-icon { font-size: 1.3rem; }
+    .payment-title { display: block; font-weight: 800; }
+    .payment-subtitle { display: block; color: var(--muted); font-size: .7rem; }
+    .fee-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 14px 16px; border: 1px solid rgba(255, 192, 68, .3); border-radius: 11px; background: linear-gradient(110deg, rgba(255, 192, 68, .09), rgba(168, 115, 255, .09)); backdrop-filter: blur(14px); transition: border-color .28s var(--motion-ease), box-shadow .28s var(--motion-ease), transform .28s var(--motion-ease); }
+    .fee-summary:hover { transform: translateY(-2px); border-color: rgba(255, 192, 68, .48); box-shadow: 0 10px 25px rgba(0, 0, 0, .18); }
+    .fee-summary-label { display: block; color: #ffe3a7; font-weight: 800; }
+    .fee-summary-detail { display: block; margin-top: 3px; color: var(--muted); font-size: .72rem; }
+    .fee-summary-total { flex: 0 0 auto; color: #ffe0a2; font-family: "Arial Black", "Segoe UI", sans-serif; font-size: 1.45rem; }
+    .transaction-field { max-width: 390px; margin-top: 14px; }
+    .transaction-hint { margin: 5px 0 0; color: var(--muted); font-size: .7rem; }
+    .transaction-entry { position: relative; }
+    .transaction-entry input { padding-right: 64px; letter-spacing: .2em; font-weight: 800; }
+    .digit-count { position: absolute; top: 50%; right: 12px; color: #d3b9ff; font-size: .68rem; transform: translateY(-50%); }
+
+    .submit-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 22px; }
+    .submit-note { max-width: 620px; margin: 0; color: var(--muted); font-size: .74rem; }
+    .submit-button { flex: 0 0 auto; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: linear-gradient(105deg, #965aff, #e05bdb 58%, #ffad68); color: #fff; font-weight: 820; box-shadow: 0 9px 24px rgba(185, 80, 235, .2); cursor: pointer; transition: transform .26s var(--motion-ease), filter .26s var(--motion-ease), box-shadow .26s var(--motion-ease); }
+    .submit-button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 13px 30px rgba(185, 80, 235, .3); }
+    .submit-button:active:not(:disabled) { transform: translateY(0) scale(.985); }
+    .submit-button:disabled { opacity: .68; cursor: wait; }
+    .form-message { display: none; margin-top: 15px; padding: 12px 14px; border: 1px solid rgba(131, 240, 189, .25); border-radius: 10px; background: rgba(43, 125, 87, .1); color: #c5f8dd; font-size: .8rem; }
+    .form-message.visible { display: block; animation: rise-in .3s var(--motion-ease) both; }
+    .form-message.error { border-color: rgba(255, 143, 155, .28); background: rgba(151, 51, 65, .1); color: #ffc0c6; }
+    .receipt-download { margin-top: 14px; padding: 14px; border: 1px solid rgba(131, 240, 189, .25); border-radius: 10px; background: rgba(43, 125, 87, .1); backdrop-filter: blur(14px); animation: rise-in .5s var(--motion-ease) both; }
+    .receipt-download > p { margin: 0 0 10px; color: #d7f6e5; font-size: .8rem; }
+    .receipt-download-controls { display: grid; gap: 12px; }
+    .receipt-export-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .receipt-download-controls .field { width: min(100%, 360px); }
+    .receipt-download-controls .field label { font-size: .74rem; }
+    .receipt-download-button { min-height: 42px; padding: 0 15px; border: 1px solid rgba(131, 240, 189, .35); border-radius: 9px; background: rgba(43, 125, 87, .2); color: #d7f6e5; font-size: .75rem; font-weight: 800; cursor: pointer; transition: transform .24s var(--motion-ease), border-color .24s var(--motion-ease), background .24s var(--motion-ease), box-shadow .24s var(--motion-ease); }
+    .receipt-download-button:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--green); background: rgba(43, 125, 87, .32); box-shadow: 0 8px 18px rgba(43, 125, 87, .16); }
+    .spot-id-heading { margin: 14px 0 6px; color: #d7f6e5; font-size: .82rem; }
+    .spot-id-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .spot-id-list li { padding: 5px 9px; border: 1px solid rgba(131, 240, 189, .28); border-radius: 8px; background: rgba(43, 125, 87, .15); color: #d7f6e5; font-size: .75rem; font-weight: 750; animation: rise-in .3s var(--motion-ease) both; transition: transform .22s var(--motion-ease), border-color .22s var(--motion-ease), background .22s var(--motion-ease); }
+    .spot-id-list li:hover { transform: translateY(-2px); border-color: rgba(131, 240, 189, .5); background: rgba(43, 125, 87, .24); }
+    .receipt-help { margin: 8px 0 0 !important; color: var(--muted) !important; font-size: .68rem !important; }
+    .footer { margin-top: 20px; color: #777188; font-size: .71rem; text-align: center; }
+    @keyframes pulse { 50% { opacity: .48; box-shadow: 0 0 4px var(--green); } }
+    @keyframes ambient-drift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1%, 0) scale(1.04); } }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(210px, .75fr); gap: 20px; padding: 23px; }
+      .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .student-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .student-fields .field:last-child { grid-column: 1 / -1; }
+      .submit-row { align-items: stretch; flex-direction: column; }
+      .submit-button { width: 100%; }
+    }
+    @media (max-width: 580px) {
+      .page-shell { width: min(100% - 24px, 520px); padding-top: 13px; }
+      .live-stats { gap: 7px; margin-top: 16px; }
+      .live-stat { padding: 11px 9px; }
+      .live-stat-label { font-size: .64rem; }
+      .live-stat-value { font-size: 1.35rem; }
+      .college-bar { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 11px; }
+      .college-seal { width: 50px; height: 50px; }
+      .college-location { font-size: .69rem; }
+      .department, .association { font-size: .62rem; letter-spacing: .035em; }
+      .brand-mark { display: none; }
+      .topline { align-items: flex-start; flex-direction: column; gap: 8px; margin: 13px 2px; font-size: .65rem; }
+      .hero { grid-template-columns: 1fr; padding: 19px; }
+      .hero-title { font-size: clamp(2.7rem, 13vw, 4rem); }
+      .hero-description { margin: 12px 0; }
+      .event-meta { grid-template-columns: 1fr; gap: 7px; margin-top: 12px; }
+      .poster-frame { width: min(100%, 350px); justify-self: center; }
+      .registration-card { margin-top: 16px; padding: 18px 13px; }
+      .event-team-heading { align-items: flex-start; flex-direction: column; }
+      .team-count-field, .member-count-field { width: 100%; }
+      .team-heading { align-items: flex-start; }
+      .participant-select { grid-template-columns: 1fr; }
+      .receipt-download-controls { grid-template-columns: 1fr; }
+      .receipt-download-button { width: 100%; }
+    }
+    @media (max-width: 390px) {
+      .student-fields, .payment-grid { grid-template-columns: 1fr; }
+      .student-fields .field:last-child { grid-column: auto; }
+      .event-choice { min-height: 74px; padding: 10px; }
+      .event-name { font-size: .8rem; }
+      .event-alias { font-size: .66rem; }
+      .selection-status { align-items: flex-start; flex-direction: column; }
+      .member-row { gap: 7px; padding: 9px; }
+      .food-button { min-width: 95px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .poster-frame:hover, .live-stat:hover, .event-choice:hover, .event-team-card:hover, .team-card:hover, .member-row:hover, .food-button:hover, .payment-label:hover, .fee-summary:hover, .small-button:hover, .submit-button:hover:not(:disabled), .receipt-download-button:hover:not(:disabled), .spot-id-list li:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="college-bar">
+      <img class="college-seal" src="college-seal.png?v=2" alt="Erode Arts and Science College emblem">
+      <div>
+        <h1 class="college-name">Erode Arts and Science College</h1>
+        <p class="college-location">(Autonomous) · Erode - 638009</p>
+        <p class="department">PG and Research Department of Computer Science</p>
+        <p class="association">Computer Science Association</p>
+      </div>
+      <div class="brand-mark" aria-label="MIRROR 2K27">MIRROR<br>2K27</div>
+    </header>
+
+    <div class="topline">
+      <span>17th Intercollegiate IT Fete</span>
+      <span class="live-tag"><span class="live-dot" aria-hidden="true"></span> On-spot registration</span>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Computer Science Association presents</p>
+        <h2 class="hero-title" id="hero-title">MIRROR <span>2K27</span></h2>
+        <p class="hero-description">A fantabulous odyssey to cyber space. Register your college teams for the intercollegiate IT fete.</p>
+        <div class="event-meta">
+          <span class="meta-chip"><span class="meta-icon" aria-hidden="true">◷</span> 06 January 2027</span>
+          <span class="meta-chip"><span class="meta-icon" aria-hidden="true">⌖</span> Thiruvalluvar Arangam</span>
+          <span class="meta-chip"><span class="meta-icon" aria-hidden="true">✦</span> ₹150 per unique student</span>
+        </div>
+      </div>
+      <div class="poster-frame">
+        <img class="poster-image" src="mirror-invitation.png" alt="MIRROR 2K27 invitation poster with event details and venue">
+      </div>
+    </section>
+
+    <div class="live-stats" aria-label="Overall registered student totals">
+      <article class="live-stat">
+        <span class="live-stat-label">Total students registered</span>
+        <strong class="live-stat-value" id="registered-total">—</strong>
+      </article>
+      <article class="live-stat">
+        <span class="live-stat-label">Veg</span>
+        <strong class="live-stat-value" id="registered-veg">—</strong>
+      </article>
+      <article class="live-stat">
+        <span class="live-stat-label">Non-veg</span>
+        <strong class="live-stat-value" id="registered-nonveg">—</strong>
+      </article>
+    </div>
+    <p class="stats-status" id="stats-status" aria-live="polite">Loading registration totals…</p>
+
+    <form class="registration-card" id="registration-form" novalidate>
+      <section aria-labelledby="college-heading">
+        <h2 class="section-heading" id="college-heading"><span class="step">01</span> College</h2>
+        <div class="field">
+          <label for="college-name">College name <span class="required" aria-hidden="true">*</span></label>
+          <input id="college-name" name="collegeName" type="text" placeholder="Enter your college name" autocomplete="organization" required maxlength="120">
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <section aria-labelledby="events-heading">
+        <h2 class="section-heading" id="events-heading"><span class="step">02</span> Events, teams and students</h2>
+        <p class="hint">Choose one or more events. Set the number of teams and team members for each one.</p>
+        <div class="event-grid" id="event-grid" role="group" aria-label="Choose one or more events">
+          <button class="event-choice" type="button" data-event="Quiz" aria-pressed="false"><span class="event-name">Quiz</span><span class="event-alias">IQ Blitz · up to 2 per team</span></button>
+          <button class="event-choice" type="button" data-event="Paper Presentation" aria-pressed="false"><span class="event-name">Paper Presentation</span><span class="event-alias">Slide Craft · up to 2 per team</span></button>
+          <button class="event-choice" type="button" data-event="Web Designing" aria-pressed="false"><span class="event-name">Web Designing</span><span class="event-alias">Sketch2Site · up to 2 per team</span></button>
+          <button class="event-choice" type="button" data-event="Solo Dance" aria-pressed="false"><span class="event-name">Solo Dance</span><span class="event-alias">Solo Storm · 1 per team</span></button>
+          <button class="event-choice" type="button" data-event="Group Dance" aria-pressed="false"><span class="event-name">Group Dance</span><span class="event-alias">Beat Blast · up to 7 per team</span></button>
+          <button class="event-choice" type="button" data-event="Short Film" aria-pressed="false"><span class="event-name">Short Film</span><span class="event-alias">Miniflix · up to 2 per team</span></button>
+        </div>
+        <div class="selection-status">
+          <p class="selection-hint" id="selection-hint" aria-live="polite">Select one or more event cards to begin.</p>
+          <span class="selection-count" id="selection-count">0 / 6 events selected</span>
+        </div>
+        <div class="event-teams" id="event-teams" aria-live="polite"></div>
+      </section>
+
+      <hr class="divider">
+
+      <section aria-labelledby="payment-heading">
+        <h2 class="section-heading" id="payment-heading"><span class="step">03</span> Payment</h2>
+        <p class="hint">Registration is ₹150 per unique student. Joining multiple events does not add another fee.</p>
+        <div class="payment-grid">
+          <div class="payment-option">
+            <input id="payment-cash" name="paymentMethod" type="radio" value="Cash" required>
+            <label class="payment-label" for="payment-cash">
+              <span class="payment-icon" aria-hidden="true">💵</span>
+              <span><span class="payment-title">Cash</span><span class="payment-subtitle">Pay at the desk</span></span>
+            </label>
+          </div>
+          <div class="payment-option">
+            <input id="payment-gpay" name="paymentMethod" type="radio" value="GPay" required>
+            <label class="payment-label" for="payment-gpay">
+              <span class="payment-icon" aria-hidden="true">📱</span>
+              <span><span class="payment-title">GPay</span><span class="payment-subtitle">Enter transaction ID digits</span></span>
+            </label>
+          </div>
+        </div>
+        <div class="field transaction-field" id="transaction-field" hidden>
+          <label for="upi-last-four">UPI transaction ID — last 4 digits <span class="required" aria-hidden="true">*</span></label>
+          <div class="transaction-entry">
+            <input id="upi-last-four" name="upiTransactionLastFour" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 4826" pattern="[0-9]{4}" minlength="4" aria-describedby="transaction-hint digit-count" required>
+            <span class="digit-count" id="digit-count">0 / 4</span>
+          </div>
+          <p class="transaction-hint" id="transaction-hint">Only the final four digits are stored. No screenshot is needed.</p>
+        </div>
+        <div class="fee-summary" aria-live="polite">
+          <div>
+            <span class="fee-summary-label">Estimated total amount</span>
+            <span class="fee-summary-detail" id="fee-breakdown">0 unique students × ₹150 · one payment per student across events. Previously registered students are not charged again.</span>
+          </div>
+          <strong class="fee-summary-total" id="fee-total">₹0</strong>
+        </div>
+      </section>
+
+      <div class="submit-row">
+        <p class="submit-note">Students with the same name, class and phone number are counted once across teams and events. Food choice is saved once per unique student.</p>
+        <button class="submit-button" type="submit">Register teams <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+      <section class="receipt-download" id="receipt-download" aria-label="Download registration receipt" hidden>
+        <p>Registration saved. Choose all events or any individual event for its PDF.</p>
+        <div class="receipt-download-controls">
+          <div class="receipt-export-buttons">
+            <button class="receipt-download-button" id="download-receipt-pdf" type="button">Export PDF</button>
+            <button class="receipt-download-button" id="download-receipt-excel" type="button">Export Excel</button>
+          </div>
+          <div class="field">
+            <label for="receipt-event">Registration details to include</label>
+            <select id="receipt-event">
+              <option value="all">All events</option>
+            </select>
+          </div>
+        </div>
+        <h3 class="spot-id-heading">Student Spot IDs</h3>
+        <ul class="spot-id-list" id="spot-id-list" aria-live="polite"></ul>
+        <p class="receipt-help">PDF and Excel exports download directly as files to your device.</p>
+      </section>
+    </form>
+
+    <footer class="footer">Erode Arts and Science College · PG and Research Department of Computer Science · MIRROR 2K27</footer>
+  </main>
+  <script src="export-utils.js" defer></script>
+  <script src="registration.js" defer></script>
+</body>
+</html>
