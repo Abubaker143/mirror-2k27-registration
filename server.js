@@ -32,6 +32,7 @@ const PUBLIC_FILES = new Map([
   ["/admin.js", ["admin.js", "text/javascript; charset=utf-8"]],
   ["/export-utils.js", ["export-utils.js", "text/javascript; charset=utf-8"]],
   ["/college-seal.png", ["college-seal.png", "image/png"]],
+  ["/mirror-header-logo.png", ["mirror-header-logo.png", "image/png"]],
   ["/mirror-invitation.png", ["mirror-invitation.png", "image/png"]],
   ["/mirror-logo.png", ["mirror-logo.png", "image/png"]],
   ["/college-crest.png", ["college-crest.png", "image/png"]],

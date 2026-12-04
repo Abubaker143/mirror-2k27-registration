@@ -54,7 +54,7 @@
 
     .college-bar {
       display: grid;
-      grid-template-columns: 70px minmax(0, 1fr) auto;
+      grid-template-columns: 70px minmax(0, 1fr) minmax(150px, 210px);
       align-items: center;
       gap: 16px;
       padding: 13px 18px;
@@ -69,11 +69,12 @@
     .college-bar:hover { border-color: rgba(255, 190, 69, .42); box-shadow: 0 16px 48px rgba(0, 0, 0, .34), 0 0 24px rgba(255, 192, 68, .06); }
 
     .college-seal { width: 64px; height: 64px; object-fit: cover; border: 2px solid var(--gold); border-radius: 50%; }
+    .college-details { min-width: 0; text-align: center; }
     .college-name { margin: 0; color: #ffe0a2; font-family: "Arial Black", "Segoe UI", sans-serif; font-size: clamp(.95rem, 2.2vw, 1.3rem); font-weight: 900; letter-spacing: .04em; line-height: 1.2; text-transform: uppercase; }
     .college-location { margin: 3px 0 5px; color: #d3c7d8; font-size: .77rem; }
     .department { margin: 0; color: #fff8e9; font-size: .74rem; font-weight: 750; letter-spacing: .055em; text-transform: uppercase; }
     .association { margin: 1px 0 0; color: #e471ff; font-size: .72rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
-    .brand-mark { padding-left: 16px; border-left: 1px solid rgba(255, 192, 68, .26); color: var(--gold); font-family: "Arial Black", "Segoe UI", sans-serif; font-size: 1.05rem; font-weight: 950; letter-spacing: .08em; line-height: 1.1; text-align: center; }
+    .mirror-logo { display: block; width: 100%; max-height: 72px; object-fit: contain; }
 
     .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 15px 2px; color: #e8dfed; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; animation: rise-in .55s var(--motion-ease) .08s both; }
     .live-tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(131, 240, 189, .24); border-radius: 999px; background: rgba(33, 99, 72, .12); color: #b7f9d8; letter-spacing: .08em; white-space: nowrap; }
@@ -258,11 +259,12 @@
       .live-stat { padding: 11px 9px; }
       .live-stat-label { font-size: .64rem; }
       .live-stat-value { font-size: 1.35rem; }
-      .college-bar { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 11px; }
+      .college-bar { grid-template-columns: 1fr 1fr; gap: 10px; padding: 11px; }
       .college-seal { width: 50px; height: 50px; }
+      .college-details { grid-column: 1 / -1; grid-row: 2; }
+      .mirror-logo { grid-column: 2; grid-row: 1; width: min(100%, 155px); max-height: 54px; justify-self: end; }
       .college-location { font-size: .69rem; }
       .department, .association { font-size: .62rem; letter-spacing: .035em; }
-      .brand-mark { display: none; }
       .topline { align-items: flex-start; flex-direction: column; gap: 8px; margin: 13px 2px; font-size: .65rem; }
       .hero { grid-template-columns: 1fr; padding: 19px; }
       .hero-title { font-size: clamp(2.7rem, 13vw, 4rem); }
@@ -297,13 +299,13 @@
   <main class="page-shell">
     <header class="college-bar">
       <img class="college-seal" src="college-seal.png?v=2" alt="Erode Arts and Science College emblem">
-      <div>
+      <div class="college-details">
         <h1 class="college-name">Erode Arts and Science College</h1>
         <p class="college-location">(Autonomous) · Erode - 638009</p>
         <p class="department">PG and Research Department of Computer Science</p>
         <p class="association">Computer Science Association</p>
       </div>
-      <div class="brand-mark" aria-label="MIRROR 2K27">MIRROR<br>2K27</div>
+      <img class="mirror-logo" src="mirror-header-logo.png?v=1" alt="MIRROR 2K27 logo">
     </header>
 
     <div class="topline">

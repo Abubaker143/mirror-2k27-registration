@@ -49,12 +49,21 @@ test("registration and admin pages link to each other", async () => {
     const registrationHtml = await registrationPage.text();
     assert.equal(registrationPage.status, 200);
     assert.match(registrationHtml, /<a class="admin-link" href="\/admin">Admin Login<\/a>/);
+    assert.match(registrationHtml, /<div class="college-details">/);
+    assert.match(registrationHtml, /<img class="mirror-logo" src="mirror-header-logo\.png\?v=1" alt="MIRROR 2K27 logo">/);
 
     const adminPage = await fetch(baseUrl + "/admin");
     const adminHtml = await adminPage.text();
     assert.equal(adminPage.status, 200);
     assert.match(adminHtml, /<a class="secondary-button" href="\/">Registration<\/a>/);
+    assert.match(adminHtml, /class="brand-details"/);
+    assert.match(adminHtml, /<img class="brand-logo" src="mirror-header-logo\.png\?v=1" alt="MIRROR 2K27 logo">/);
     assert.match(adminHtml, /<h2 id="auth-title">Admin login<\/h2>/);
+
+    const logoResponse = await fetch(baseUrl + "/mirror-header-logo.png");
+    assert.equal(logoResponse.status, 200);
+    assert.match(logoResponse.headers.get("content-type"), /image\/png/);
+    assert.ok((await logoResponse.arrayBuffer()).byteLength > 0);
   });
 });
 
