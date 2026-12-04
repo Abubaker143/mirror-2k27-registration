@@ -9,5 +9,11 @@
   },
   "engines": {
     "node": ">=22.13.0 <27"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.14"
   }
 }

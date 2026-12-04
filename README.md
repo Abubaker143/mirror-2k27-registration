@@ -15,18 +15,18 @@ In local mode, the server listens on all network interfaces by default so other 
 
 Set `PORT` to change the port, or set `HOST=127.0.0.1` to restrict the server to this computer.
 
-## Deploy to Render
+## Free deployment to Render and Neon
 
-The root `render.yaml` defines a single Node.js web service in Singapore with a 1 GB persistent disk mounted at `/var/data`. SQLite stays suitable for this single-instance setup; do not scale it to multiple service instances.
+The root `render.yaml` defines a free Node.js web service in Singapore. Hosted registrations use Neon PostgreSQL because Render Free filesystems are temporary and can lose local SQLite data after a restart, sleep, or deploy. Local development continues to use SQLite when `DATABASE_URL` is not set.
 
-See Render's [Blueprint reference](https://render.com/docs/blueprint-spec) and [persistent disk guide](https://render.com/docs/disks) for current deployment and pricing details.
+See Render's [free service limits](https://render.com/docs/free) and Neon's [free plan limits](https://neon.com/pricing) before using this for a real event. Render Free services can sleep when idle and are not intended for production; Neon Free has storage and compute quotas and scales to zero when idle.
 
-1. Put the project files in a Git repository in your own Git provider account. The local `data/` directory and SQLite files are ignored and are not uploaded.
-2. In Render, choose **New → Blueprint**, connect your repository, and review the service and disk plan before creating it. A persistent disk requires a paid web service; check the current price in Render before confirming.
-3. Configure `ADMIN_PASSWORD` in the Render dashboard with a unique password of at least 12 characters. Do not use the local 4-digit PIN and do not send the password in chat. The username is `1234` by default.
+1. Create a free Neon project and database. From its **Connect** dialog, copy the pooled PostgreSQL connection string with `sslmode=require`.
+2. In Render, choose **New → Blueprint**, connect this repository, and provide the Neon connection string as `DATABASE_URL`. Keep it private; do not put it in source control or chat.
+3. Set `ADMIN_PASSWORD` in Render to a unique password of at least 12 characters. Do not use the local 4-digit PIN and do not send the password in chat. The username is `1234` by default.
 4. After the service is live, open its `onrender.com` URL for registration and append `/admin` for the dashboard. All laptops need internet access, not the same Wi-Fi. The hosted admin login uses a Secure, HttpOnly cookie and limits repeated login attempts.
 
-Hosted registrations are stored on Render's persistent disk. Student names, mobile numbers, food choices and payment details submitted after deployment will therefore be processed by the hosting provider. Existing local database records are not automatically copied to Render; export or retain them locally before deployment if needed. Keep regular PDF/Excel exports as an additional backup.
+The Render service's local filesystem is disposable; the hosted database is Neon. Student names, mobile numbers, food choices and payment details submitted after deployment are processed by the hosting provider. Existing local SQLite records are not automatically copied to Neon; export or retain them locally before deployment if needed. Keep regular PDF/Excel exports as an additional backup.
 
 ## Animation and accessibility
 

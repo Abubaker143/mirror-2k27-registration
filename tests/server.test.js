@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
+const { DataType, newDb } = require("pg-mem");
 const { createServer, isLoopback } = require("../server");
 
 async function withServer(run, serverOptions) {
@@ -372,4 +373,74 @@ test("loads hosted admin credentials and SQLite path from environment", async ()
     });
     fs.rmSync(dataDirectory, { recursive: true, force: true });
   }
+});
+
+test("hosted deployment refuses to start without persistent PostgreSQL configuration", () => {
+  const previousDatabaseUrl = process.env.DATABASE_URL;
+  const previousRequireDatabaseUrl = process.env.REQUIRE_DATABASE_URL;
+  delete process.env.DATABASE_URL;
+  process.env.REQUIRE_DATABASE_URL = "true";
+  try {
+    assert.throws(
+      () => createServer({
+        remoteAdmin: { username: "hostedadmin", password: "A-strong-test-password" }
+      }),
+      /DATABASE_URL is required/
+    );
+  } finally {
+    if (previousDatabaseUrl === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = previousDatabaseUrl;
+    if (previousRequireDatabaseUrl === undefined) delete process.env.REQUIRE_DATABASE_URL;
+    else process.env.REQUIRE_DATABASE_URL = previousRequireDatabaseUrl;
+  }
+});
+
+test("PostgreSQL transactions deduplicate concurrent students and preserve dashboard data", async () => {
+  const memoryDb = newDb();
+  memoryDb.public.registerOperator({
+    operator: "~",
+    left: DataType.text,
+    right: DataType.text,
+    returns: DataType.bool,
+    implementation: (value, pattern) => new RegExp(pattern).test(value)
+  });
+  const { Pool } = memoryDb.adapters.createPg();
+  const pool = new Pool();
+  await withServer(async (baseUrl) => {
+    const submission = {
+      collegeName: "Concurrent College",
+      eventRegistrations: [{
+        eventName: "Quiz",
+        teams: [{ members: [student("Asha Kumar", "II B.Sc CS", "9876543210", "Veg")] }]
+      }],
+      paymentMethod: "GPay",
+      upiTransactionLastFour: "4826"
+    };
+    const responses = await Promise.all([
+      postJson(baseUrl, "/api/registrations", submission),
+      postJson(baseUrl, "/api/registrations", submission)
+    ]);
+    assert.deepEqual(responses.map((response) => response.status), [201, 201]);
+    const results = await Promise.all(responses.map((response) => response.json()));
+    assert.deepEqual(results.map((result) => result.feeDue).sort((first, second) => first - second), [0, 150]);
+    assert.equal(results[0].spotAssignments[0].spotId, results[1].spotAssignments[0].spotId);
+
+    const login = await postJson(baseUrl, "/api/admin/login", {
+      username: "hostedadmin",
+      password: "A-strong-test-password"
+    });
+    assert.equal(login.status, 200);
+    const summaryResponse = await fetch(baseUrl + "/api/admin/summary", {
+      headers: { Cookie: login.headers.get("set-cookie").split(";")[0] }
+    });
+    assert.equal(summaryResponse.status, 200);
+    const summary = await summaryResponse.json();
+    assert.equal(summary.totals.participants, 1);
+    assert.equal(summary.totals.fees, 150);
+    assert.equal(summary.totals.gpayFees, 150);
+    assert.equal(summary.colleges[0].participants[0].participations.length, 2);
+  }, {
+    postgresPool: pool,
+    remoteAdmin: { username: "hostedadmin", password: "A-strong-test-password" }
+  });
 });
