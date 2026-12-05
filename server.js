@@ -689,6 +689,115 @@ function createServer(options) {
     return postgresPool ? createPostgresRegistration(body) : createSqliteRegistration(body);
   }
 
+  async function deleteParticipant(participantId) {
+    if (postgresPool) {
+      const client = await postgresPool.connect();
+      try {
+        await client.query("BEGIN");
+        const participantResult = await clientQuery(
+          client,
+          "SELECT id, college_id, created_at FROM participants WHERE id = ? FOR UPDATE",
+          [participantId]
+        );
+        const participant = participantResult.rows[0];
+        if (!participant) {
+          await client.query("COMMIT");
+          return false;
+        }
+        const participantTeams = await clientQuery(
+          client,
+          "SELECT t.id FROM teams t JOIN team_members tm ON tm.team_id = t.id WHERE tm.participant_id = ?",
+          [participantId]
+        );
+        const billedRegistration = await clientQuery(
+          client,
+          `SELECT r.id
+           FROM registrations r
+           JOIN teams t ON t.registration_id = r.id
+           JOIN team_members tm ON tm.team_id = t.id
+           WHERE tm.participant_id = ? AND r.college_id = ?
+             AND r.created_at = ? AND r.fee_due >= ?
+           ORDER BY r.id
+           LIMIT 1`,
+          [participantId, participant.college_id, participant.created_at, FEE_PER_STUDENT]
+        );
+        await clientQuery(client, "DELETE FROM team_members WHERE participant_id = ?", [participantId]);
+        for (const team of participantTeams.rows) {
+          const remainingMembers = await clientQuery(
+            client,
+            "SELECT COUNT(*) AS count FROM team_members WHERE team_id = ?",
+            [team.id]
+          );
+          if (Number(remainingMembers.rows[0].count) === 0) {
+            await clientQuery(client, "DELETE FROM teams WHERE id = ?", [team.id]);
+          }
+        }
+        if (billedRegistration.rows[0]) {
+          await clientQuery(
+            client,
+            "UPDATE registrations SET fee_due = fee_due - ? WHERE id = ? AND fee_due >= ?",
+            [FEE_PER_STUDENT, billedRegistration.rows[0].id, FEE_PER_STUDENT]
+          );
+        }
+        await clientQuery(client, "DELETE FROM participants WHERE id = ?", [participantId]);
+        await client.query("COMMIT");
+        return true;
+      } catch (error) {
+        try {
+          await client.query("ROLLBACK");
+        } catch (rollbackError) {
+          console.error("PostgreSQL participant deletion rollback failed:", rollbackError);
+        }
+        throw error;
+      } finally {
+        client.release();
+      }
+    }
+
+    sqliteDatabase.exec("BEGIN IMMEDIATE");
+    try {
+      const participant = sqliteDatabase.prepare(
+        "SELECT id, college_id, created_at FROM participants WHERE id = ?"
+      ).get(participantId);
+      if (!participant) {
+        sqliteDatabase.exec("COMMIT");
+        return false;
+      }
+      const participantTeams = sqliteDatabase.prepare(
+        "SELECT t.id FROM teams t JOIN team_members tm ON tm.team_id = t.id WHERE tm.participant_id = ?"
+      ).all(participantId);
+      const billedRegistration = sqliteDatabase.prepare(
+        `SELECT r.id
+         FROM registrations r
+         JOIN teams t ON t.registration_id = r.id
+         JOIN team_members tm ON tm.team_id = t.id
+         WHERE tm.participant_id = ? AND r.college_id = ?
+           AND r.created_at = ? AND r.fee_due >= ?
+         ORDER BY r.id
+         LIMIT 1`
+      ).get(participantId, participant.college_id, participant.created_at, FEE_PER_STUDENT);
+      sqliteDatabase.prepare("DELETE FROM team_members WHERE participant_id = ?").run(participantId);
+      const countTeamMembers = sqliteDatabase.prepare(
+        "SELECT COUNT(*) AS count FROM team_members WHERE team_id = ?"
+      );
+      const deleteTeam = sqliteDatabase.prepare("DELETE FROM teams WHERE id = ?");
+      for (const team of participantTeams) {
+        if (Number(countTeamMembers.get(team.id).count) === 0) deleteTeam.run(team.id);
+      }
+      if (billedRegistration) {
+        sqliteDatabase.prepare(
+          "UPDATE registrations SET fee_due = fee_due - ? WHERE id = ? AND fee_due >= ?"
+        ).run(FEE_PER_STUDENT, billedRegistration.id, FEE_PER_STUDENT);
+      }
+      sqliteDatabase.prepare("DELETE FROM participants WHERE id = ?").run(participantId);
+      sqliteDatabase.exec("COMMIT");
+      return true;
+    } catch (error) {
+      sqliteDatabase.exec("ROLLBACK");
+      throw error;
+    }
+  }
+
   async function getDashboardSummary() {
     const totals = await databaseGet(`
       SELECT
@@ -825,7 +934,7 @@ function createServer(options) {
         });
         return;
       }
-      if (request.method === "POST") checkSameOrigin(request);
+      if (request.method === "POST" || request.method === "DELETE") checkSameOrigin(request);
       if (request.method === "POST" && url.pathname === "/api/registrations") {
         const body = await readJson(request);
         const result = await createRegistration(body);
@@ -927,6 +1036,19 @@ function createServer(options) {
       if (request.method === "GET" && url.pathname === "/api/admin/summary") {
         requireAdmin(request);
         sendJson(response, 200, await getDashboardSummary());
+        return;
+      }
+      const participantDeleteMatch = url.pathname.match(/^\/api\/admin\/participants\/([1-9]\d*)$/);
+      if (request.method === "DELETE" && participantDeleteMatch) {
+        requireAdmin(request);
+        const participantId = Number(participantDeleteMatch[1]);
+        if (!Number.isSafeInteger(participantId)) {
+          throw new HttpError(400, "Student ID is invalid.");
+        }
+        if (!await deleteParticipant(participantId)) {
+          throw new HttpError(404, "Student was not found.");
+        }
+        sendJson(response, 200, { deleted: true });
         return;
       }
       if (url.pathname.startsWith("/api/")) throw new HttpError(404, "API endpoint was not found.");

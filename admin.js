@@ -88,7 +88,7 @@
     var table = document.createElement("table");
     var thead = document.createElement("thead");
     var headerRow = document.createElement("tr");
-    ["Spot ID", "Student", "Phone", "Food", "Event / team", "Payment"].forEach(function (headingText) {
+    ["Spot ID", "Student", "Phone", "Food", "Event / team", "Payment", "Action"].forEach(function (headingText) {
       var th = document.createElement("th");
       th.textContent = headingText;
       headerRow.append(th);
@@ -132,7 +132,17 @@
         eventsCell.textContent = "No event details";
         paymentCell.textContent = "—";
       }
-      row.append(eventsCell, paymentCell);
+      var actionCell = document.createElement("td");
+      var deleteButton = document.createElement("button");
+      deleteButton.className = "delete-button";
+      deleteButton.type = "button";
+      deleteButton.textContent = "Delete";
+      deleteButton.setAttribute("aria-label", "Delete " + participant.name + " from " + college.name);
+      deleteButton.addEventListener("click", function () {
+        void deleteParticipant(participant, college, deleteButton);
+      });
+      actionCell.append(deleteButton);
+      row.append(eventsCell, paymentCell, actionCell);
       tbody.append(row);
     });
     table.append(thead, tbody);
@@ -163,6 +173,29 @@
       collegeList.append(renderCollege(college));
     });
     updateExportButtons();
+  }
+
+  async function deleteParticipant(participant, college, button) {
+    var confirmation = "Delete " + participant.name + " from " + college.name +
+      "?\nThis removes the student from all their events and updates the fee totals. This cannot be undone.";
+    if (!window.confirm(confirmation)) return;
+    button.disabled = true;
+    hideNotice(dashboardMessage);
+    try {
+      var response = await fetch("/api/admin/participants/" + encodeURIComponent(participant.id), {
+        method: "DELETE",
+        credentials: "same-origin"
+      });
+      var result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not delete the student.");
+      if (!await loadDashboard()) {
+        throw new Error("Student was deleted, but the dashboard could not refresh. Use Refresh to reload.");
+      }
+      showNotice(dashboardMessage, participant.name + " was deleted.", false);
+    } catch (error) {
+      button.disabled = false;
+      showNotice(dashboardMessage, error.message || "Could not reach the registration server.", true);
+    }
   }
 
   function getExportRows() {

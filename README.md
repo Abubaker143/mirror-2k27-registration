@@ -41,6 +41,7 @@ Registration and admin pages use staggered entrance animations, subtle hover fee
 - The registration form shows a live estimated amount based on unique students in the selected teams; previously registered students are not charged again, and the server confirms the final fee after saving. The page also shows live overall participant, Veg and Non-veg totals. After saving, choose all events or one event and download a college/student/event/mobile/payment report as a PDF or Excel workbook.
 - Each unique student receives a stable sequential ID (`spot-1`, `spot-2`, …), shown after registration, in the admin dashboard, and in PDF/Excel exports. A student participating in multiple events keeps the same Spot ID.
 - The admin dashboard provides direct PDF and Excel workbook downloads for all colleges, with an all-events or single-event filter. PDF exports save as `.pdf` files without opening the print dialog.
+- Admins can delete an individual student from the dashboard after confirmation; this removes all of that student's event entries and adjusts the registration fee totals.
 - In local mode, the four-digit admin PIN is stored as a salted scrypt hash; dashboard access is localhost-only. In hosted mode, set a 12+ character admin password in the hosting environment; its scrypt hash is kept in memory, dashboard routes are remotely available behind login, and repeated login attempts are throttled. Admin sessions are in-memory, so sign in again after a server restart.
 
 ## Verify

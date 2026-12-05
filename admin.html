@@ -119,6 +119,9 @@
     .student-class { display: block; color: var(--muted); font-size: .69rem; }
     .food-tag { display: inline-block; padding: 3px 7px; border: 1px solid rgba(131, 240, 189, .22); border-radius: 999px; background: rgba(43, 125, 87, .1); color: #b7f9d8; font-size: .66rem; white-space: nowrap; }
     .food-tag.non-veg { border-color: rgba(255, 159, 123, .24); background: rgba(151, 78, 51, .1); color: #ffc5a9; }
+    .delete-button { min-height: 34px; padding: 0 10px; border: 1px solid rgba(255, 143, 155, .32); border-radius: 8px; background: rgba(151, 51, 65, .12); color: #ffc0c6; font-size: .7rem; font-weight: 800; cursor: pointer; transition: transform .22s var(--motion-ease), border-color .22s var(--motion-ease), background .22s var(--motion-ease); }
+    .delete-button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(255, 143, 155, .6); background: rgba(151, 51, 65, .22); }
+    .delete-button:disabled { opacity: .55; cursor: wait; }
     .participation { display: block; margin-bottom: 4px; }
     .participation:last-child { margin-bottom: 0; }
     .empty-state { padding: 24px; color: var(--muted); text-align: center; }
@@ -150,7 +153,7 @@
     @keyframes ambient-drift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1%, 0) scale(1.04); } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .brand:hover .college-seal, .secondary-button:hover, .primary-button:hover:not(:disabled), .stat:hover, .college-card:hover, .export-button:hover:not(:disabled), tbody tr:hover, .participation:hover, .food-tag:hover { transform: none; }
+      .brand:hover .college-seal, .secondary-button:hover, .primary-button:hover:not(:disabled), .stat:hover, .college-card:hover, .export-button:hover:not(:disabled), .delete-button:hover:not(:disabled), tbody tr:hover, .participation:hover, .food-tag:hover { transform: none; }
     }
     @media (max-width: 760px) {
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

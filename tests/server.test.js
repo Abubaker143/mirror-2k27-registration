@@ -67,6 +67,81 @@ test("registration and admin pages link to each other", async () => {
   });
 });
 
+test("admin can delete one student across events and recalculate fees", async () => {
+  await withServer(async (baseUrl) => {
+    const registration = await postJson(baseUrl, "/api/registrations", {
+      collegeName: "Delete Test College",
+      eventRegistrations: [
+        { eventName: "Quiz", teams: [{ members: [
+          student("Asha Kumar", "II B.Sc CS", "9876543210", "Veg"),
+          student("Mira Raj", "III BCA", "9876543211", "Non-veg")
+        ] }] },
+        { eventName: "Paper Presentation", teams: [{ members: [
+          student("Asha Kumar", "II B.Sc CS", "9876543210", "Veg")
+        ] }] }
+      ],
+      paymentMethod: "GPay",
+      upiTransactionLastFour: "4826"
+    });
+    assert.equal(registration.status, 201);
+
+    const setup = await postJson(baseUrl, "/api/admin/setup", {
+      username: "eventadmin",
+      password: "1234"
+    });
+    const cookie = setup.headers.get("set-cookie").split(";")[0];
+    const before = await fetch(baseUrl + "/api/admin/summary", {
+      headers: { Cookie: cookie }
+    });
+    const beforeSummary = await before.json();
+    const asha = beforeSummary.colleges[0].participants.find((participant) => participant.name === "Asha Kumar");
+
+    const unauthorizedDelete = await fetch(baseUrl + "/api/admin/participants/" + asha.id, {
+      method: "DELETE"
+    });
+    assert.equal(unauthorizedDelete.status, 401);
+
+    const crossOriginDelete = await fetch(baseUrl + "/api/admin/participants/" + asha.id, {
+      method: "DELETE",
+      headers: { Cookie: cookie, Origin: "https://example.com" }
+    });
+    assert.equal(crossOriginDelete.status, 403);
+
+    const deletion = await fetch(baseUrl + "/api/admin/participants/" + asha.id, {
+      method: "DELETE",
+      headers: { Cookie: cookie }
+    });
+    assert.equal(deletion.status, 200);
+    assert.deepEqual(await deletion.json(), { deleted: true });
+
+    const stats = await fetch(baseUrl + "/api/stats");
+    assert.deepEqual(await stats.json(), { total: 1, veg: 0, nonVeg: 1 });
+    const after = await fetch(baseUrl + "/api/admin/summary", {
+      headers: { Cookie: cookie }
+    });
+    const afterSummary = await after.json();
+    assert.deepEqual(afterSummary.totals, {
+      participants: 1,
+      veg: 0,
+      nonVeg: 1,
+      fees: 150,
+      cashFees: 0,
+      gpayFees: 150
+    });
+    assert.equal(afterSummary.colleges[0].participants.length, 1);
+    assert.deepEqual(
+      afterSummary.colleges[0].participants[0].participations.map((participation) => participation.eventName),
+      ["Quiz"]
+    );
+
+    const missingDelete = await fetch(baseUrl + "/api/admin/participants/" + asha.id, {
+      method: "DELETE",
+      headers: { Cookie: cookie }
+    });
+    assert.equal(missingDelete.status, 404);
+  });
+});
+
 test("deduplicates students across events and protects the aggregate dashboard", async () => {
   await withServer(async (baseUrl) => {
     const emptyStatsResponse = await fetch(baseUrl + "/api/stats");
@@ -463,6 +538,20 @@ test("PostgreSQL transactions deduplicate concurrent students and preserve dashb
     assert.equal(summary.totals.fees, 150);
     assert.equal(summary.totals.gpayFees, 150);
     assert.equal(summary.colleges[0].participants[0].participations.length, 2);
+
+    const participantId = summary.colleges[0].participants[0].id;
+    const deletion = await fetch(baseUrl + "/api/admin/participants/" + participantId, {
+      method: "DELETE",
+      headers: { Cookie: login.headers.get("set-cookie").split(";")[0] }
+    });
+    assert.equal(deletion.status, 200);
+    const deletedSummary = await fetch(baseUrl + "/api/admin/summary", {
+      headers: { Cookie: login.headers.get("set-cookie").split(";")[0] }
+    });
+    const deletedData = await deletedSummary.json();
+    assert.equal(deletedData.totals.participants, 0);
+    assert.equal(deletedData.totals.fees, 0);
+    assert.equal(deletedData.colleges.length, 0);
   }, {
     postgresPool: pool,
     remoteAdmin: { username: "hostedadmin", password: "A-strong-test-password" }
